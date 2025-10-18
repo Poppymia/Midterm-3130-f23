@@ -1,0 +1,245 @@
+/*design style to follow*/
+:root {
+  --primary: #dbd1cc;
+  --secondary: #cac6c8;
+  --accent1: #734831;
+  --accent2: #bd7a97;
+  --text: #3d2518;
+}
+
+/*defaults*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "K2D", sans-serif;
+  background: var(--primary);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/*header content*/
+.header {
+  background: var(--accent1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+/*logo icon*/
+.logo-ellipse {
+  width: 30px;
+  height: 45px;
+  background: var(--accent2);
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+.logo-text {
+  color: var(--primary);
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.5rem;
+}
+/*nav links*/
+.nav-list {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+.nav-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/*hero card content*/
+.hero {
+  position: relative;
+  height: 180px;
+  background: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f")
+    center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-overlay {
+  position: absolute;
+  /*make it look like it has 50% opacity*/
+  inset: 0;
+  background-color: rgba(219, 209, 204, 0.6);
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+}
+.hero-content h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/*Featured books*/
+.featured-books {
+  padding: 40px 20px;
+  text-align: left;
+  background-color: #dbd1cc;
+}
+.featured-books h2 {
+  color: #3d2518;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+.book-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 175px;
+  font-family: "K2D", sans-serif;
+}
+/*book container*/
+.book-outer {
+  background-color: #cac6c8;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8px;
+}
+/*white book cover*/
+.book-inner {
+  width: 100%;
+  height: 200px;
+  background-color: #fff;
+  margin-bottom: 15px;
+}
+.book-outer h3 {
+  color: #3d2518;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.book-outer p {
+  color: #3d2518;
+  font-size: 0.85rem;
+}
+
+/*user reviews*/
+.reviews {
+  padding: 1rem;
+}
+.review-list {
+  display: flex;
+  flex-direction: column;
+}
+.review h2 {
+  font-size: 1.5rem;
+}
+.review {
+  background: var(--secondary);
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  padding-bottom: 2rem;
+}
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+.review h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.review-date {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.review p {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/*button*/
+.cta-container {
+  display: flex;
+  justify-content: right;
+  padding: 1.5rem;
+}
+.btn-visit {
+  background: var(--accent2);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/*Media queries*/
+
+/*tablet view*/
+@media (min-width: 600px) {
+  .nav-list {
+    gap: 1.5rem;
+  }
+  .nav-list a {
+    font-size: 1.2rem;
+  }
+
+  .book {
+    width: 180px;
+  }
+  .book-outer h3 {
+    font-size: 1.1rem;
+  }
+  .book-outer p {
+    font-size: 0.95rem;
+  }
+
+  .btn-visit {
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+  }
+}
+
+/*desktop view*/
+@media (min-width: 900px) {
+  .header {
+    padding: 1rem 2rem;
+  }
+  .nav-list {
+    gap: 2rem;
+  }
+  .nav-list a {
+    font-size: 1.3rem;
+  }
+
+  .logo-text {
+    font-size: 2rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  .review p {
+    font-size: 1rem;
+  }
+}
